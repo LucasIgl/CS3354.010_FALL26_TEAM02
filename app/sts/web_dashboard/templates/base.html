@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}STS{% endblock %} · Sprinkler Tracking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Tektur:wght@800&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='sts.css') }}">
+</head>
+<body>
+<div class="sheet">
+  {% if g.staff %}
+  <header class="row">
+    <div class="cell brand">
+      <span class="label">SYS / STS</span>
+      <span class="figure">Sprinkler<br>Tracking</span>
+    </div>
+    <nav class="cell span-2" aria-label="Main">
+      <span class="label">Navigate</span>
+      <ul>
+        <li><a href="{{ url_for('dashboard.zone_list') }}" {% if request.endpoint == 'dashboard.zone_list' %}aria-current="page"{% endif %}>Zones</a></li>
+        {% if g.staff.is_administrator %}
+        <li><a href="{{ url_for('dashboard.configuration') }}" {% if request.endpoint in ('dashboard.configuration', 'dashboard.configure_zone') %}aria-current="page"{% endif %}>Configuration</a></li>
+        {% endif %}
+        <li><a href="{{ url_for('dashboard.weather_log') }}" {% if request.endpoint == 'dashboard.weather_log' %}aria-current="page"{% endif %}>Weather log</a></li>
+      </ul>
+    </nav>
+    <div class="cell who">
+      <div>
+        <span class="label">Signed in · {{ g.staff.role }}</span>
+        <strong>{{ g.staff.name }}</strong>
+      </div>
+      <form method="post" action="{{ url_for('auth.sign_out') }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="btn btn-secondary" type="submit">Sign out</button>
+      </form>
+    </div>
+  </header>
+  {% endif %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="row" role="status">
+    <div class="cell span-4">
+      {% for category, message in messages %}
+      <p class="flash {{ category }}"><span class="status {{ category }}">{{ 'Done' if category == 'ok' else 'Attention' }}</span> · {{ message }}</p>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% endwith %}
+  <main>
+  {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

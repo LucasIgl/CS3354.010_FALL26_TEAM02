@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}{{ d.zone.name }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="cell span-2">
+    <span class="label">UC-01 · Zone detail</span>
+    <h2>{{ d.zone.name }}</h2>
+    <p class="soft">{{ d.zone.location }}</p>
+  </div>
+  <div class="cell panel">
+    <span class="label">Controller status</span>
+    <span class="figure">{{ d.watering_state }}</span>
+    {% if d.controller_unreachable %}
+      <p><span class="status alert">Controller unreachable</span> · last known status{% if d.status_received_at %}, received {{ d.status_received_at.strftime('%a %d %b %H:%M:%S') }}{% endif %}</p>
+    {% else %}
+      <p><span class="status ok">Live</span> · received {{ d.status_received_at.strftime('%H:%M:%S') }}</p>
+    {% endif %}
+  </div>
+  <div class="cell">
+    <span class="label">Settings</span>
+    <p>Flow rate {{ '%g'|format(d.zone.flow_rate) }} gal/min<br>Rain threshold {{ '%g'|format(d.zone.rain_threshold) }} mm</p>
+    {% if g.staff.is_administrator %}<a class="btn btn-secondary" href="{{ url_for('dashboard.configure_zone', zone_id=d.zone.id) }}">Configure</a>{% endif %}
+  </div>
+</div>
+
+<div class="row">
+  <div class="cell span-2">
+    <span class="label">Watering schedule</span>
+    {% for s in d.schedules %}<p>{{ s.days|join(', ') }} at {{ s.start_time.strftime('%H:%M') }} for {{ s.duration }} min</p>{% endfor %}
+    <span class="label">This week</span>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date and time</th><th>State</th></tr></thead>
+      <tbody>
+      {% for w in d.waterings %}
+        <tr><td>{{ w.date_and_time.strftime('%a %d %b %H:%M') }}</td><td>{{ w.state }}</td></tr>
+      {% else %}
+        <tr><td colspan="2" class="soft">No waterings planned this week.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="cell span-2">
+    <span class="label">Rain-skip notifications</span>
+    {% for n in d.notifications %}
+      <p><span class="status alert">Skip recommended</span> · {{ n.predicted_rainfall }} mm predicted
+      {% if g.staff.is_administrator %} · <a href="{{ url_for('dashboard.open_notification', notification_id=n.id) }}">Review skip</a>{% endif %}</p>
+    {% else %}
+      <p class="soft">None active.</p>
+    {% endfor %}
+    {% if changes %}
+    <span class="label">Recent configuration changes</span>
+    <div class="table-wrap"><table>
+      <thead><tr><th>When</th><th>New value</th></tr></thead>
+      <tbody>{% for c in changes %}<tr><td>{{ c.changed_at.strftime('%d %b %H:%M') }}</td><td>{{ c.new_value }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row">
+  <div class="cell span-2">
+    <span class="label">Open problem reports</span>
+    {% for p in d.open_problems %}
+      <div class="stack">
+        <p><strong>{{ p.reported_at.strftime('%a %d %b %H:%M') }}</strong> · {{ p.description }}</p>
+        {% if g.staff.is_administrator %}
+        <form method="post" action="{{ url_for('dashboard.resolve_problem', report_id=p.id) }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="back" value="{{ url_for('dashboard.zone_detail', zone_id=d.zone.id) }}">
+          <button class="btn btn-secondary" type="submit">Mark resolved</button>
+        </form>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="soft">No open problems.</p>
+    {% endfor %}
+  </div>
+  <div class="cell span-2 panel">
+    <span class="label">FR-07 · Report a zone problem</span>
+    <form method="post" action="{{ url_for('dashboard.report_problem', zone_id=d.zone.id) }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <label class="field"><span class="label ink">What is wrong</span>
+        <textarea name="description" maxlength="1000" required></textarea></label>
+      <button class="btn btn-primary" type="submit">Report problem</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Configuration{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="cell span-3">
+    <span class="label">UC-04 · Configure zones and thresholds</span>
+    <h2>Zone settings</h2>
+  </div>
+  <div class="cell empty hide-phone"></div>
+</div>
+<div class="row">
+  <div class="cell span-4">
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Zone</th><th>Status</th><th>Flow rate</th><th>Rain threshold</th><th>Schedule</th><th></th></tr></thead>
+      <tbody>
+      {% for zone, schedules in zones %}
+        <tr>
+          <td>{{ zone.name }}</td>
+          <td>{{ zone.status }}</td>
+          <td>{{ '%g'|format(zone.flow_rate) }} gal/min</td>
+          <td>{{ '%g'|format(zone.rain_threshold) }} mm</td>
+          <td>{% for s in schedules %}{{ s.days|join(', ') }} {{ s.start_time.strftime('%H:%M') }}, {{ s.duration }} min{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+          <td><a href="{{ url_for('dashboard.configure_zone', zone_id=zone.id) }}">Edit</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="soft">No zones configured.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

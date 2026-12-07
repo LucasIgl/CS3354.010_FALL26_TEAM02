@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Configure {{ zone.name }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="cell span-3">
+    <span class="label">UC-04 · Configure zone</span>
+    <h2>{{ zone.name }}</h2>
+  </div>
+  <div class="cell empty hide-phone"></div>
+</div>
+{% if errors %}
+<div class="row">
+  <div class="cell span-4">
+    <p class="flash alert"><span class="status alert">Not saved</span> · Nothing was changed.</p>
+    <ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+</div>
+{% endif %}
+<form method="post">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div class="row">
+  <div class="cell span-2 panel">
+    <label class="field"><span class="label ink">Flow rate (gal/min)</span>
+      <input type="number" name="flow_rate" step="any" value="{{ form.get('flow_rate', '%g'|format(zone.flow_rate)) }}" required></label>
+    <label class="field"><span class="label ink">Rain threshold (mm)</span>
+      <input type="number" name="rain_threshold" step="any" value="{{ form.get('rain_threshold', '%g'|format(zone.rain_threshold)) }}" required></label>
+  </div>
+  <div class="cell span-2">
+    {% for s in schedules %}
+    <fieldset>
+      <legend>Watering schedule {{ loop.index }}</legend>
+      {% set chosen = form.getlist('days_' ~ s.id) if form else s.days %}
+      <div class="days" role="group" aria-label="Watering days">
+        {% for d in days %}
+        <label><input type="checkbox" name="days_{{ s.id }}" value="{{ d }}" {% if d in chosen %}checked{% endif %}>{{ d }}</label>
+        {% endfor %}
+      </div>
+      <label class="field"><span class="label ink">Start time</span>
+        <input type="time" name="start_{{ s.id }}" value="{{ form.get('start_' ~ s.id, s.start_time.strftime('%H:%M')) }}" required></label>
+      <label class="field"><span class="label ink">Duration (minutes, 1 to 120)</span>
+        <input type="number" name="duration_{{ s.id }}" min="1" max="120" value="{{ form.get('duration_' ~ s.id, s.duration) }}" required></label>
+    </fieldset>
+    {% endfor %}
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">Save and send to controller</button>
+      <a class="btn btn-secondary" href="{{ url_for('dashboard.configuration') }}">Cancel</a>
+    </div>
+  </div>
+</div>
+</form>
+{% endblock %}
