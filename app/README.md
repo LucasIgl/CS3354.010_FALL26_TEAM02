@@ -60,6 +60,30 @@ account or password is stored in the repository.
 python -m pytest
 ```
 
+Run this from the `app/` folder with the virtual environment active. Expected
+result: **44 passed**. Add `-v` to list each test by name.
+
+| File | Tests | Covers |
+|---|---|---|
+| `tests/test_authentication.py` | T1–T9 | FR-06, QR-04, CON-02, ADR-03 (sign-in, 30-minute idle expiry, roles) |
+| `tests/test_irrigation_service.py` | T10–T33 | FR-01, FR-03, UC-02, UC-04, ADR-02 (hourly weather retrieval, rain-skip rule, skip approval, zone configuration) |
+
+The controller and weather API are replaced by fakes (`tests/conftest.py`)
+and time by a fake clock, so the tests need no network and no simulator.
+Each test's docstring names the requirement, use-case step or team decision
+its expected result comes from (P3 §4.3).
+
+**Coverage (optional):**
+
+```bash
+pip install pytest-cov
+python -m pytest --cov=sts --cov-branch
+```
+
+**Windows PowerShell:** if `.venv\Scripts\activate` fails with "running
+scripts is disabled", run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+once, or use Command Prompt instead.
+
 ## Configuration not in the repository
 
 Everything has a default. Any setting can be overridden with an environment
