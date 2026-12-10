@@ -1,0 +1,128 @@
+Owen Shen · [laptop] · Windows [10/11] · Python 3.11.9 · 9 Dec 2026, 11:34 PM
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Try the new cross-platform PowerShell https://aka.ms/pscore6
+
+PS C:\Windows\system32> mkdir $HOME\p3-cleanclone
+>> cd $HOME\p3-cleanclone
+
+
+    Directory: C:\Users\Owen
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         12/9/2026  11:34 PM                p3-cleanclone
+
+
+PS C:\Users\Owen\p3-cleanclone> git --version
+>> py --version
+git version 2.53.0.windows.3
+py : The term 'py' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ py --version
++ ~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\Owen\p3-cleanclone> python --version
+Python 3.11.9
+PS C:\Users\Owen\p3-cleanclone> git clone https://github.com/LucasIgl/CS3354.010_FALL26_TEAM02.git
+Cloning into 'CS3354.010_FALL26_TEAM02'...
+remote: Enumerating objects: 248, done.
+remote: Counting objects: 100% (248/248), done.
+remote: Compressing objects: 100% (187/187), done.
+remote: Total 248 (delta 77), reused 140 (delta 50), pack-reused 0 (from 0)
+Receiving objects: 100% (248/248), 11.71 MiB | 18.53 MiB/s, done.
+Resolving deltas: 100% (77/77), done.
+PS C:\Users\Owen\p3-cleanclone> cd CS3354.010_FALL26_TEAM02\app
+PS C:\Users\Owen\p3-cleanclone\CS3354.010_FALL26_TEAM02\app> git log -1 --oneline
+7b93ba0 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #23 from LucasIgl/mujtaba-p3-documentation
+PS C:\Users\Owen\p3-cleanclone\CS3354.010_FALL26_TEAM02\app> .\run_windows.bat
+Creating the virtual environment in .venv ...
+Installing requirements ...
+Weather: simulator - set rainfall on http://127.0.0.1:5001
+
+First run. Create the Administrator account:
+Name:
+Name: admin1
+Username: admin1
+Password:
+Repeat for confirmation:
+Created Administrator account admin1.
+
+Create the Maintenance account:
+Name: maint1
+Username: maint1
+Password:
+Repeat for confirmation:
+Created Maintenance account maint1.
+Added 4 demo zones and planned their next 7 days of waterings.
+
+Starting the simulator in a new window ...
+Starting STS on http://127.0.0.1:5000  - press Ctrl+C here to stop it.
+ * Serving Flask app 'sts'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [09/Dec/2026 23:37:47] "GET / HTTP/1.1" 302 -
+127.0.0.1 - - [09/Dec/2026 23:37:47] "GET /sign-in?next=/ HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 23:37:47] "GET /static/sts.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 23:37:47] "GET /favicon.ico HTTP/1.1" 302 -
+127.0.0.1 - - [09/Dec/2026 23:37:47] "GET /sign-in?next=/favicon.ico HTTP/1.1" 200 -
+Terminate batch job (Y/N)? y
+PS C:\Users\Owen\p3-cleanclone\CS3354.010_FALL26_TEAM02\app> .\run_windows.bat
+Installing requirements ...
+Weather: simulator - set rainfall on http://127.0.0.1:5001
+
+Starting the simulator in a new window ...
+Starting STS on http://127.0.0.1:5000  - press Ctrl+C here to stop it.
+ * Serving Flask app 'sts'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [09/Dec/2026 23:39:50] "GET / HTTP/1.1" 302 -
+127.0.0.1 - - [09/Dec/2026 23:39:50] "GET /sign-in?next=/ HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 23:39:50] "GET /static/sts.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2026 23:39:50] "GET /favicon.ico HTTP/1.1" 302 -
+127.0.0.1 - - [09/Dec/2026 23:39:50] "GET /sign-in?next=/favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 23:40:13] "POST /sign-in?next=/ HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 23:40:13] "GET /static/sts.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2026 23:40:13] "GET /favicon.ico HTTP/1.1" 302 -
+127.0.0.1 - - [09/Dec/2026 23:40:13] "GET /sign-in?next=/favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 23:40:16] "POST /sign-in?next=/ HTTP/1.1" 302 -
+127.0.0.1 - - [09/Dec/2026 23:40:16] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 23:40:16] "GET /static/sts.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2026 23:40:16] "GET /favicon.ico HTTP/1.1" 404 -
+Terminate batch job (Y/N)?
+^C
+PS C:\Users\Owen\p3-cleanclone\CS3354.010_FALL26_TEAM02\app> .\.venv\Scripts\python -m pytest
+================================================= test session starts =================================================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Owen\p3-cleanclone\CS3354.010_FALL26_TEAM02\app
+configfile: pyproject.toml
+testpaths: tests
+collected 9 items
+
+tests\test_authentication.py .........                                                                           [100%]
+
+================================================== 9 passed in 3.32s ==================================================
+PS C:\Users\Owen\p3-cleanclone\CS3354.010_FALL26_TEAM02\app> cd ..
+>> git checkout -b owen-issue22-clean-clone
+>> mkdir P3\evidence
+Switched to a new branch 'owen-issue22-clean-clone'
+
+
+    Directory: C:\Users\Owen\p3-cleanclone\CS3354.010_FALL26_TEAM02\P3
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         12/9/2026  11:43 PM                evidence
+
+
+PS C:\Users\Owen\p3-cleanclone\CS3354.010_FALL26_TEAM02>
