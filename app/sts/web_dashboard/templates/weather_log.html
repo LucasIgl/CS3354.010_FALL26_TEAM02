@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Weather log{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="cell span-3">
+    <span class="label">FR-01 · Weather retrieval log</span>
+    <h2>Retrievals</h2>
+    <p class="soft">One retrieval per hour from the weather API. Newest first, last 48 attempts.</p>
+  </div>
+  <div class="cell empty hide-phone"></div>
+</div>
+<div class="row">
+  <div class="cell span-4">
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Attempted</th><th>Result</th><th>Details</th></tr></thead>
+      <tbody>
+      {% for e in log %}
+        <tr>
+          <td>{{ e.attempted_at.replace('T', ' ') }}</td>
+          <td>{% if e.succeeded %}<span class="status ok">Retrieved</span>{% else %}<span class="status alert">Failed</span>{% endif %}</td>
+          <td>{{ e.message }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3" class="soft">No retrievals yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

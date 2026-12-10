@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="cell span-4 bleed"><h1>Sign in to STS</h1></div>
+</div>
+<div class="row">
+  <div class="cell panel span-2">
+    <span class="label">AUTH / 01 · Staff only</span>
+    <h2>Staff access</h2>
+    <p class="soft">For UT Dallas Facilities staff and authorized maintenance contractors.</p>
+    {% if error %}<p class="flash alert"><span class="status alert">Not signed in</span> · {{ error }}</p>{% endif %}
+    <form method="post">
+      <label class="field"><span class="label ink">Username</span>
+        <input type="text" name="username" autocomplete="username" required autofocus></label>
+      <label class="field"><span class="label ink">Password</span>
+        <input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+  </div>
+  <div class="cell empty hide-phone"></div>
+  <div class="cell">
+    <span class="label">Session</span>
+    <p class="soft">Sessions end after 30 minutes without activity.</p>
+  </div>
+</div>
+{% endblock %}

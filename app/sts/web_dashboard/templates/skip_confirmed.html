@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Skip confirmed{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="cell span-2 panel focal">
+    <span class="label ink">UC-02 · Skip confirmed</span>
+    <h2>Watering skipped</h2>
+    <p>{{ zone.name }} will not water on {{ watering.date_and_time.strftime('%A %d %B at %H:%M') }}.</p>
+    <p><span class="status ok">Controller acknowledged</span> · approved by {{ approver.name }} at {{ outcome.decision.approved_at.strftime('%H:%M:%S') }}.</p>
+    <div class="actions"><a class="btn btn-secondary" href="{{ url_for('dashboard.zone_list') }}">Back to zones</a></div>
+  </div>
+  <div class="cell empty hide-phone"></div>
+  <div class="cell empty hide-phone"></div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator · STS external systems</title>
+<style>
+ body{font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#E6E6E6;color:#141414;margin:0;padding:24px}
+ h1{font-size:25px;margin:0 0 4px} p{max-width:70ch} fieldset{border:1px solid #141414;margin:0 0 16px;padding:16px}
+ legend{text-transform:uppercase;font-size:12px;letter-spacing:.08em} label{margin-right:16px;display:inline-block;min-height:32px}
+ button{min-height:40px;padding:8px 16px;font:inherit;background:#141414;color:#F5F5F5;border:0;cursor:pointer}
+ input[type=number],input[type=text]{font:inherit;padding:6px;border:1px solid #141414;width:8em}
+ pre{background:#F5F5F5;padding:12px;max-height:320px;overflow:auto;font-size:13px}
+</style></head><body>
+<h1>Simulator: Irrigation Controller and Weather API</h1>
+<p>Test harness only. These are the external systems outside STS (P2 6.3). Not part of the delivered system.</p>
+<form method="post" action="/control">
+<fieldset><legend>Controller: zone status (UC-01 A1)</legend>
+ {% for v in ['answer','no_answer'] %}<label><input type="radio" name="status_mode" value="{{v}}" {% if state.status_mode==v %}checked{% endif %}> {{v}}</label>{% endfor %}
+ <label>Offline zone ids <input type="text" name="offline_zones" value="{{ state.offline_zones|join(',') }}"></label>
+</fieldset>
+<fieldset><legend>Controller: configuration (UC-04 A2)</legend>
+ {% for v in ['confirm','decline','no_answer'] %}<label><input type="radio" name="configuration_mode" value="{{v}}" {% if state.configuration_mode==v %}checked{% endif %}> {{v}}</label>{% endfor %}
+</fieldset>
+<fieldset><legend>Controller: skip (UC-02 step 7, 5a)</legend>
+ {% for v in ['confirm','decline','no_answer'] %}<label><input type="radio" name="skip_mode" value="{{v}}" {% if state.skip_mode==v %}checked{% endif %}> {{v}}</label>{% endfor %}
+</fieldset>
+<fieldset><legend>Weather API (FR-03 simulated rainfall)</legend>
+ {% for v in ['answer','error'] %}<label><input type="radio" name="weather_mode" value="{{v}}" {% if state.weather_mode==v %}checked{% endif %}> {{v}}</label>{% endfor %}
+ <label>Rain per hour (mm) <input type="number" step="any" min="0" name="rain_per_hour" value="{{ state.rain_per_hour }}"></label>
+ <label>for the next N hours <input type="number" min="0" max="48" name="rain_hours" value="{{ state.rain_hours }}"></label>
+</fieldset>
+<button type="submit">Apply</button>
+</form>
+<h2>Log</h2><pre>{{ state.log|join('\n') }}</pre>
+</body></html>

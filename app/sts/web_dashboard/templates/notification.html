@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Rain-skip notification{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="cell span-3">
+    <span class="label">UC-02 · Act on rain-skip notification</span>
+    <h2>{{ c.zone.name }}</h2>
+    <p class="soft">Watering {{ c.watering.date_and_time.strftime('%A %d %B, %H:%M') }}</p>
+  </div>
+  <div class="cell void brackets">
+    <span class="b tl"></span><span class="b tr"></span><span class="b bl"></span><span class="b br"></span>
+    <span class="label">Forecast rain before watering</span>
+    <span class="figure">{{ c.forecast_rainfall }} mm</span>
+    <p>Threshold {{ '%g'|format(c.zone.rain_threshold) }} mm</p>
+  </div>
+</div>
+<div class="row">
+  {% if c.threshold_met %}
+  <div class="cell span-2 panel focal">
+    <span class="label ink">Confirmed with the weather service just now</span>
+    <table>
+      <tbody>
+        <tr><th scope="row">Observed rainfall now</th><td>{{ c.observed_rainfall }} mm</td></tr>
+        <tr><th scope="row">Forecast until watering</th><td>{{ c.forecast_rainfall }} mm</td></tr>
+        <tr><th scope="row">Zone rain threshold</th><td>{{ '%g'|format(c.zone.rain_threshold) }} mm</td></tr>
+        <tr><th scope="row">Result</th><td><span class="status ok">Threshold met</span></td></tr>
+      </tbody>
+    </table>
+    <div class="actions">
+      <form method="post" action="{{ url_for('dashboard.confirm_skip', notification_id=c.notification.id) }}" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="btn btn-primary" type="submit">Confirm skip</button>
+      </form>
+      <form method="post" action="{{ url_for('dashboard.reject_skip', notification_id=c.notification.id) }}" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="btn btn-secondary" type="submit">Reject, keep watering</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <div class="cell span-2 panel">
+    <p class="flash alert"><span class="status alert">Notification cancelled</span> · The latest forecast ({{ c.forecast_rainfall }} mm) no longer meets this zone's {{ '%g'|format(c.zone.rain_threshold) }} mm threshold, so the watering will run as scheduled.</p>
+    <div class="actions"><a class="btn btn-secondary" href="{{ url_for('dashboard.zone_list') }}">Back to zones</a></div>
+  </div>
+  {% endif %}
+  <div class="cell empty hide-phone"></div>
+  <div class="cell">
+    <span class="label">Raised</span>
+    <p>{{ c.notification.created_at.strftime('%a %d %b %H:%M') }}<br>{{ c.notification.predicted_rainfall }} mm predicted then</p>
+  </div>
+</div>
+{% endblock %}
